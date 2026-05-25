@@ -1,0 +1,518 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --fb:#0060A9;--fb-d:#004880;--fb-l:#E6F2FA;--fb-sky-l:#D0E8F5;--fb-sky:#4A9FD4;
+  --fg:#5CB85C;--fg-l:#EBF5EB;
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.shell{font-family:var(--font-sans,sans-serif);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:#f4f6f8;position:relative}
+.topbar{background:var(--fb);display:flex;flex-direction:column}
+.tb1{display:flex;align-items:center}
+.tb-brand{padding:9px 18px;border-right:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:5px}
+.logo-text{font-size:16px;font-weight:500;color:#fff;letter-spacing:1.5px}
+.logo-arr{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--fg);display:inline-block;margin-left:2px;margin-bottom:-1px}
+.tb-nav{display:flex;flex:1;padding:0 6px}
+.tb-ni{padding:12px 11px;font-size:11.5px;color:rgba(255,255,255,.6);cursor:pointer;border-bottom:2px solid transparent}
+.tb-ni.on{color:#fff;border-bottom-color:#fff}
+.tb-actions{display:flex;align-items:center;gap:5px;padding:0 14px;margin-left:auto}
+.tb-btn{display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:4px;font-size:11.5px;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);cursor:pointer}
+.p-strip{background:rgba(0,0,0,.2);border-top:1px solid rgba(255,255,255,.1);padding:7px 16px;display:flex;align-items:center}
+.ps-av{width:26px;height:26px;border-radius:50%;background:var(--fg);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#fff;flex-shrink:0;margin-right:9px}
+.ps-name{font-size:11.5px;font-weight:500;color:#fff;line-height:1.65}
+.ps-stage{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
+.ps-sep{width:1px;height:22px;background:rgba(255,255,255,.18);margin:0 12px}
+.ps-f{display:flex;flex-direction:column}
+.ps-l{font-size:9px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.05em}
+.ps-v{font-size:11.5px;line-height:1.65;font-weight:400;color:rgba(255,255,255,.82)}
+.save-pill{margin-left:auto;display:flex;align-items:center;gap:5px;border-radius:20px;padding:4px 11px;font-size:10px;font-weight:500;transition:all .3s;background:rgba(92,184,92,.2);border:1px solid rgba(92,184,92,.35);color:#8de88d}
+.save-pill i{font-size:12px}
+.body{display:grid;grid-template-columns:40% 60%;min-height:680px}
+.left-panel{background:#fff;border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;overflow:hidden}
+.lp-tabs{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);background:#f8f9fa}
+.lp-tab{padding:9px 8px;font-size:11.5px;line-height:1.65;font-weight:400;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;flex:1;text-align:center}
+.lp-tab.on{color:var(--fb);border-bottom-color:var(--fb);font-weight:500;background:#fff}
+.lp-scroll{overflow-y:auto;flex:1}
+.lp-sec{padding:10px 13px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.lp-sh{font-size:9.5px;font-weight:500;color:#999;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.info-row{display:flex;justify-content:space-between;padding:4px 0;font-size:11.5px;line-height:1.65;border-bottom:0.5px solid #f0f0f0}
+.info-row:last-child{border-bottom:none}
+.ir-l{color:var(--color-text-secondary)}
+.ir-v{font-weight:500;color:var(--color-text-primary)}
+.prev-note{background:var(--fb-sky-l);border:0.5px solid #b8d8ef;border-radius:6px;padding:9px 11px;margin-bottom:6px;cursor:pointer;transition:border-color .12s}
+.prev-note:hover{border-color:var(--fb-sky)}
+.pn-meta{font-size:10px;color:#5a7a90;margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.pn-text{font-size:11.5px;line-height:1.65;font-weight:400;color:#1a3a50}
+.pn-tag{font-size:9px;padding:1px 6px;border-radius:10px;font-weight:500}
+.tag-pes{background:var(--fb);color:#fff}
+.tag-w{background:var(--fg);color:#fff}
+.tag-m{background:#8B6FC7;color:#fff}
+.right-panel{display:flex;flex-direction:column;background:#f4f6f8}
+.ctx-bar{background:#fff;border-bottom:0.5px solid var(--color-border-tertiary);padding:10px 14px;display:flex;align-items:flex-start;gap:10px}
+.ctx-icon{width:34px;height:34px;border-radius:6px;background:var(--fb-l);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ctx-icon i{font-size:18px;color:var(--fb)}
+.ctx-main{flex:1}
+.ctx-type{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.ctx-meta{font-size:11.5px;line-height:1.65;color:var(--color-text-secondary);margin-top:1px}
+.ctx-last{font-size:11.5px;line-height:1.65;color:#5a7a90;margin-top:3px;font-style:italic}
+.ctx-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.ctx-time{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.ctx-badge{font-size:9.5px;font-weight:500;background:var(--fb);color:#fff;padding:2px 9px;border-radius:10px}
+.sync-bar{background:#fff;border-bottom:0.5px solid var(--color-border-tertiary);padding:6px 14px;display:flex;align-items:center;gap:12px}
+.sync-lbl{font-size:10px;color:#999;font-weight:500;white-space:nowrap}
+.sync-item{display:flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.65;color:var(--color-text-secondary);white-space:nowrap}
+.tog{position:relative;width:28px;height:15px;flex-shrink:0;cursor:pointer;display:inline-block}
+.tog input{opacity:0;position:absolute;width:0;height:0}
+.tog-track{position:absolute;inset:0;border-radius:20px;background:#ccc;transition:.2s}
+.tog input:checked+.tog-track{background:var(--fb)}
+.tog-thumb{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s;pointer-events:none}
+.tog input:checked~.tog-thumb{left:15px}
+.sync-fr{margin-left:auto;font-size:10px;color:#ccc;white-space:nowrap}
+.notes-wrap{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+
+/* ── TOOLBAR — strict single-line, no wrap ── */
+.toolbar{
+  background:#fff;
+  border:0.5px solid var(--color-border-tertiary);
+  border-radius:6px 6px 0 0;
+  border-bottom:none;
+  padding:4px 8px;
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  overflow:hidden;
+  gap:2px;
+  min-height:30px;
+  width:100%
+}
+
+/* Format icons — smallest viable size */
+.fmt-btn{
+  width:22px;height:22px;
+  border-radius:3px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--color-text-secondary);
+  font-size:12px;border:none;background:transparent;transition:all .12s
+}
+.fmt-btn:hover{background:#f0f0f0}
+.fmt-btn.on{background:var(--fb-l);color:var(--fb)}
+.t-sep{width:1px;height:12px;background:#e0e0e0;margin:0 2px;flex-shrink:0}
+
+/* Template + Dictate — minimised to guarantee one-line fit */
+.tpl-btn{
+  display:inline-flex;align-items:center;
+  padding:2px 5px;
+  border-radius:3px;
+  font-size:9px;
+  line-height:1.4;
+  font-weight:400;
+  font-family:var(--font-sans,sans-serif);
+  cursor:pointer;
+  border:0.5px solid #c8d3e0;
+  background:#fff;
+  color:var(--fb);
+  transition:all .12s;
+  white-space:nowrap;
+  flex-shrink:0;
+  letter-spacing:0
+}
+.tpl-btn:hover{background:var(--fb-l);border-color:var(--fb)}
+
+.mic-btn{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 5px;
+  border-radius:3px;
+  font-size:9px;
+  line-height:1.4;
+  font-weight:400;
+  font-family:var(--font-sans,sans-serif);
+  cursor:pointer;
+  border:0.5px solid #c8d3e0;
+  background:#fff;
+  color:var(--color-text-secondary);
+  transition:all .15s;
+  white-space:nowrap;
+  flex-shrink:0;
+  margin-left:auto
+}
+.mic-btn.active{background:#fff0f0;border-color:#F09595;color:#A32D2D}
+.mic-btn i{font-size:11px}
+.pulse{width:5px;height:5px;border-radius:50%;background:#E24B4A;animation:pulse 1.1s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+
+.dict-banner{background:#fff0f0;border:0.5px solid #F09595;padding:6px 12px;display:none;align-items:center;gap:8px;font-size:11px;line-height:1.65;color:#A32D2D;border-top:none}
+.dict-banner.show{display:flex}
+
+.notes-outer{border:0.5px solid var(--color-border-tertiary);border-top:none;border-radius:0 0 6px 6px;background:#fff}
+
+/* ── NOTES TEXTAREA — 10px per spec ── */
+.notes-ta{
+  width:100%;display:block;
+  font-size:10px;
+  line-height:1.65;
+  font-weight:400;
+  font-family:var(--font-sans,sans-serif);
+  color:var(--color-text-primary);
+  background:#fff;
+  resize:none;outline:none;border:none;
+  padding:11px 12px;
+  min-height:190px;
+  border-radius:0 0 6px 6px;
+  transition:box-shadow .15s
+}
+.notes-ta:focus{box-shadow:0 0 0 2px var(--fb-l)}
+
+.char-row{display:flex;justify-content:space-between;align-items:center;margin-top:3px}
+.char-c{font-size:10px;color:#bbb}
+.save-inline{font-size:10px;font-weight:500;display:flex;align-items:center;gap:4px;transition:all .2s}
+.si-ok{color:var(--fg)}.si-saving{color:#bbb}.si-unsaved{color:#BA7517}
+
+.appt-widget{background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:11px 13px}
+.aw-head{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.aw-title{font-size:12px;font-weight:500;color:var(--color-text-primary);flex:1}
+.aw-fr{font-size:9.5px;background:var(--fb-l);color:var(--fb);padding:2px 8px;border-radius:10px;font-weight:500}
+.slots-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:9px}
+.slot{border:0.5px solid var(--color-border-tertiary);border-radius:5px;padding:7px 9px;cursor:pointer;transition:all .15s}
+.slot:hover{border-color:var(--fb-sky);background:var(--fb-sky-l)}
+.slot.picked{border-color:var(--fb);background:var(--fb-l)}
+.slot-date{font-size:11.5px;line-height:1.65;font-weight:500;color:var(--color-text-primary)}
+.slot-time{font-size:11.5px;line-height:1.65;font-weight:400;color:var(--color-text-secondary)}
+.slot-avail{font-size:9.5px;color:var(--fg);margin-top:2px;font-weight:500}
+.more-slots-btn{border:0.5px solid var(--color-border-secondary);border-radius:5px;padding:7px 9px;cursor:pointer;transition:all .15s;background:#fafafa;display:flex;flex-direction:column;justify-content:center}
+.more-slots-btn:hover{background:var(--fb-l);border-color:var(--fb)}
+.ms-label{font-size:11.5px;line-height:1.65;font-weight:500;color:var(--color-text-secondary)}
+.ms-sub{font-size:11.5px;line-height:1.65;color:#bbb}
+.aw-footer{display:flex;align-items:center;gap:8px}
+.btn-confirm{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:4px;font-size:11.5px;line-height:1.65;font-weight:400;font-family:var(--font-sans,sans-serif);background:var(--fb);color:#fff;border:none;cursor:pointer;transition:.12s;white-space:nowrap}
+.btn-confirm:hover{background:var(--fb-d)}
+.btn-confirm:disabled{background:#bbb;cursor:not-allowed}
+.tasks-card{background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:10px 13px}
+.tasks-head{font-size:9.5px;font-weight:500;color:#bbb;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.task-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:0.5px solid #f0f0f0;font-size:11.5px;line-height:1.65}
+.task-row:last-child{border-bottom:none}
+.t-chk{width:15px;height:15px;border:1.5px solid #ccc;border-radius:3px;flex-shrink:0;margin-top:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.t-chk.done{background:var(--fg);border-color:var(--fg)}
+.t-chk i{font-size:10px;color:#fff}
+.footer-bar{background:#fff;border-top:0.5px solid var(--color-border-tertiary);padding:10px 14px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.fb-pri{display:inline-flex;align-items:center;gap:5px;padding:7px 18px;border-radius:4px;font-size:11.5px;line-height:1.65;font-weight:400;font-family:var(--font-sans,sans-serif);background:var(--fb);color:#fff;border:none;cursor:pointer;white-space:nowrap}
+.fb-pri:hover{background:var(--fb-d)}
+.fb-out{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:4px;font-size:11.5px;line-height:1.65;font-weight:400;font-family:var(--font-sans,sans-serif);background:#fff;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);cursor:pointer;white-space:nowrap}
+.fb-out:hover{background:#f5f5f5}
+.fb-status{margin-left:auto;font-size:10px;color:#bbb}
+
+.modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,.48);z-index:200;align-items:center;justify-content:center;min-height:680px}
+.modal-bg.show{display:flex}
+.cal-modal{background:#fff;border-radius:10px;width:560px;overflow:hidden;display:flex;flex-direction:column;border:0.5px solid var(--color-border-tertiary);max-height:92%}
+.cal-mh{background:var(--fb);padding:12px 16px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cal-mh-title{font-size:13px;font-weight:500;color:#fff;flex:1}
+.cal-close{width:26px;height:26px;border-radius:4px;background:rgba(255,255,255,.15);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:15px}
+.cal-sub{padding:8px 14px;background:#f8f9fa;border-bottom:0.5px solid #e8e8e8;display:flex;align-items:center;gap:14px;flex-shrink:0}
+.cal-leg{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#777;white-space:nowrap}
+.leg-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.leg-busy{background:#FEE2E2;border:0.5px solid #FCA5A5}
+.leg-free{background:#E6F2FA;border:0.5px solid #B5D4F4}
+.leg-sel{background:var(--fb);border:0.5px solid var(--fb-d)}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:0.5px solid #e8e8e8;flex-shrink:0}
+.cal-nav-btn{width:26px;height:26px;border-radius:4px;border:0.5px solid #ddd;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--color-text-secondary)}
+.cal-nav-btn:hover{background:var(--fb-l);border-color:var(--fb);color:var(--fb)}
+.cal-wk-lbl{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.cal-scroll{overflow-y:auto;flex:1}
+.cal-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal-table thead th{font-size:10px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:.04em;padding:7px 4px;text-align:center;background:#fafafa;border-bottom:0.5px solid #e8e8e8;border-right:0.5px solid #e8e8e8;position:sticky;top:0;z-index:2}
+.cal-table thead th.time-th{width:58px;border-right:0.5px solid #e8e8e8}
+.cal-table td{border-right:0.5px solid #eee;border-bottom:0.5px solid #eee;padding:4px 5px;height:36px;text-align:center;vertical-align:middle;font-size:10.5px;font-family:var(--font-sans,sans-serif)}
+.cal-table td.tlbl{font-size:9.5px;color:#bbb;text-align:right;padding-right:8px;cursor:default;background:#fafafa;border-right:0.5px solid #e8e8e8;white-space:nowrap}
+.cal-table td.busy{background:#FEE2E2;color:#7F1D1D;cursor:not-allowed;font-weight:500;font-size:10px;border:0.5px solid #FCA5A5}
+.cal-table td.free{background:#E6F2FA;color:#042C53;cursor:pointer;border:0.5px solid #B5D4F4;transition:all .12s}
+.cal-table td.free:hover{background:#B5D4F4;color:#004880;font-weight:500}
+.cal-table td.free::after{content:'Free'}
+.cal-table td.sel{background:var(--fb);color:#fff;font-weight:500;cursor:pointer;border:0.5px solid var(--fb-d)}
+.cal-footer{padding:10px 14px;border-top:0.5px solid #e8e8e8;display:flex;align-items:center;gap:8px;flex-shrink:0;background:#fff}
+.cal-sel-info{flex:1;font-size:11px;line-height:1.5;color:var(--color-text-secondary)}
+.cal-sel-info strong{color:var(--fb);font-weight:500}
+</style>
+
+<h2 class="sr-only">FedcapCARES notes workspace v7 — toolbar buttons at 9px fitting Welcome, PES, Monthly Reviews and Dictate on one line, notes textarea at 10px font size</h2>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="tb1">
+      <div class="tb-brand"><span class="logo-text">FEDCAP</span><span class="logo-arr"></span></div>
+      <div class="tb-nav">
+        <div class="tb-ni">Reports</div>
+        <div class="tb-ni on">Tools</div>
+        <div class="tb-ni">Management</div>
+      </div>
+      <div class="tb-actions">
+        <div class="tb-btn"><i class="ti ti-search" aria-hidden="true"></i></div>
+        <div class="tb-btn"><i class="ti ti-bell" aria-hidden="true"></i></div>
+        <div class="tb-btn"><i class="ti ti-user" aria-hidden="true"></i> Patrick</div>
+      </div>
+    </div>
+    <div class="p-strip">
+      <div class="ps-av">MJ</div>
+      <div><div class="ps-name">Marcus Johnson</div><div class="ps-stage">STAGE Week 7 — PES</div></div>
+      <div class="ps-sep"></div>
+      <div class="ps-f"><div class="ps-l">ID</div><div class="ps-v">FC-2025-0341</div></div>
+      <div class="ps-sep"></div>
+      <div class="ps-f"><div class="ps-l">Phone</div><div class="ps-v">07700 900 412</div></div>
+      <div class="ps-sep"></div>
+      <div class="ps-f"><div class="ps-l">Advisor</div><div class="ps-v">Patrick</div></div>
+      <div class="save-pill" id="save-pill">
+        <i class="ti ti-device-floppy" id="sp-icon" aria-hidden="true"></i>
+        <span id="sp-txt">Saved · 4s ago</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left-panel">
+      <div class="lp-tabs">
+        <div class="lp-tab">Schedule</div>
+        <div class="lp-tab">Profile</div>
+        <div class="lp-tab on">History</div>
+        <div class="lp-tab">Documents</div>
+      </div>
+      <div class="lp-scroll">
+        <div class="lp-sec">
+          <div class="lp-sh">Participant summary</div>
+          <div class="info-row"><span class="ir-l">Programme</span><span class="ir-v">Restart England</span></div>
+          <div class="info-row"><span class="ir-l">Target sector</span><span class="ir-v">Warehouse / logistics</span></div>
+          <div class="info-row"><span class="ir-l">Barriers</span><span class="ir-v">Confidence, transport</span></div>
+          <div class="info-row"><span class="ir-l">Start date</span><span class="ir-v">20 May 2025</span></div>
+          <div class="info-row"><span class="ir-l">Assigned EA</span><span class="ir-v">Patrick</span></div>
+          <div class="info-row"><span class="ir-l">Next milestone</span><span class="ir-v" style="color:var(--fb)">Stage 1 week 13</span></div>
+        </div>
+        <div class="lp-sec" style="padding-bottom:14px">
+          <div class="lp-sh">Previous sessions</div>
+          <div class="prev-note">
+            <div class="pn-meta"><span class="pn-tag tag-w">Welcome</span> 20 May 2025 · Patrick</div>
+            <div class="pn-text">Completed Personal Insights Evaluation. Right to work confirmed via passport. CV in progress. Booked Mindset and Motivation. Goal set: DHL warehouse operative, Coventry.</div>
+          </div>
+          <div class="prev-note">
+            <div class="pn-meta"><span class="pn-tag tag-pes">PES 1</span> 3 Jun 2025 · Patrick</div>
+            <div class="pn-text">Reviewed 3 job goals. Marcus applied to DHL — interview booked 12 June. Amazon application in progress. Transport discussed, bus route 16 confirmed as viable.</div>
+          </div>
+          <div class="prev-note">
+            <div class="pn-meta"><span class="pn-tag tag-pes">PES 2</span> 17 Jun 2025 · Patrick</div>
+            <div class="pn-text">DHL interview attended — outcome awaited. Amazon declined. New target: Clipper Logistics, Coventry. Confidence improved this session.</div>
+          </div>
+          <div class="prev-note">
+            <div class="pn-meta"><span class="pn-tag tag-m">Monthly</span> 24 Jun 2025 · Patrick</div>
+            <div class="pn-text">Monthly action plan review completed. 2 of 3 goals active. Travel support fund application submitted. Marcus engaged, attendance 100%.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="ctx-bar">
+        <div class="ctx-icon"><i class="ti ti-calendar-event" aria-hidden="true"></i></div>
+        <div class="ctx-main">
+          <div class="ctx-type">Pre-Employment Support (PES) — fortnightly session</div>
+          <div class="ctx-meta">Tue 1 Jul 2025 · 14:00 · High Wycombe, Room 2 · Patrick</div>
+          <div class="ctx-last">Last session (17 Jun): DHL interview attended, awaiting outcome. New target: Clipper Logistics.</div>
+        </div>
+        <div class="ctx-right">
+          <div class="ctx-time">14:00 – 14:50</div>
+          <div class="ctx-badge">Week 7</div>
+        </div>
+      </div>
+
+      <div class="sync-bar">
+        <span class="sync-lbl">Auto-sync to:</span>
+        <div class="sync-item">
+          <label class="tog" aria-label="Sync to Advisor Portal">
+            <input type="checkbox" checked onchange="syncMsg('Advisor Portal',this.checked)">
+            <div class="tog-track"></div><div class="tog-thumb"></div>
+          </label>Advisor Portal
+        </div>
+        <div class="sync-item">
+          <label class="tog" aria-label="Sync to Action plan">
+            <input type="checkbox" checked onchange="syncMsg('Action plan',this.checked)">
+            <div class="tog-track"></div><div class="tog-thumb"></div>
+          </label>Action plan
+        </div>
+        <div class="sync-item">
+          <label class="tog" aria-label="Sync to Disbursements">
+            <input type="checkbox" onchange="syncMsg('Disbursements',this.checked)">
+            <div class="tog-track"></div><div class="tog-thumb"></div>
+          </label>Disbursements
+        </div>
+        <div class="sync-fr">FR11 · notes written once</div>
+      </div>
+
+      <div class="notes-wrap">
+        <div>
+          <div class="toolbar">
+            <button class="fmt-btn" title="Bold" aria-label="Bold"><i class="ti ti-bold" aria-hidden="true"></i></button>
+            <button class="fmt-btn" title="Italic" aria-label="Italic"><i class="ti ti-italic" aria-hidden="true"></i></button>
+            <button class="fmt-btn on" title="Bullet list" aria-label="Bullet list"><i class="ti ti-list" aria-hidden="true"></i></button>
+            <div class="t-sep"></div>
+            <button class="tpl-btn" onclick="insertTpl('welcome')" aria-label="Insert Welcome template">Welcome</button>
+            <button class="tpl-btn" onclick="insertTpl('pes')" aria-label="Insert PES template">PES</button>
+            <button class="tpl-btn" onclick="insertTpl('monthly')" aria-label="Insert Monthly Reviews template">Monthly Reviews</button>
+            <div class="t-sep"></div>
+            <button class="mic-btn" id="mic-btn" onclick="toggleMic()" aria-label="Toggle voice dictation">
+              <i class="ti ti-microphone" id="mic-ico" aria-hidden="true"></i>
+              <span id="mic-txt">Dictate</span>
+            </button>
+          </div>
+
+          <div class="dict-banner" id="dict-banner">
+            <div class="pulse" aria-hidden="true"></div>
+            <i class="ti ti-microphone" style="font-size:13px" aria-hidden="true"></i>
+            <span>Listening — transcribing Patrick's audio live into notes below.</span>
+          </div>
+
+          <div class="notes-outer">
+            <textarea class="notes-ta" id="notes-ta" rows="10" oninput="onInput()"
+              aria-label="Session notes for Marcus Johnson">Goals review: Marcus attended DHL interview on 17 June — confident he performed well. Still awaiting outcome, expected by 4 July. Amazon Coventry role declined at CV stage.
+
+New target identified: Clipper Logistics warehouse operative, Coventry. Patrick to source contact details and arrange employer introduction.
+
+Actions agreed this session:
+• Follow up DHL outcome by 4 July
+• Apply to Clipper Logistics by 8 July
+• Book travel support fund application before next PES</textarea>
+          </div>
+
+          <div class="char-row">
+            <span class="char-c" id="char-c">0 / 8,000 (minimum 3,000 required)</span>
+            <span class="save-inline si-ok" id="save-inline">
+              <i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Saved · 4s ago
+            </span>
+          </div>
+        </div>
+
+        <div class="appt-widget">
+          <div class="aw-head">
+            <i class="ti ti-calendar-plus" style="font-size:16px;color:var(--fb)" aria-hidden="true"></i>
+            <div class="aw-title">Book next appointment</div>
+            <div class="aw-fr">FR06 · auto-suggested</div>
+          </div>
+          <div class="slots-row">
+            <div class="slot picked" id="sl-a" onclick="pickSlot('a')" role="button" tabindex="0">
+              <div class="slot-date">Tue 15 Jul</div>
+              <div class="slot-time">14:00 – 14:50</div>
+              <div class="slot-avail"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Available</div>
+            </div>
+            <div class="slot" id="sl-b" onclick="pickSlot('b')" role="button" tabindex="0">
+              <div class="slot-date">Thu 17 Jul</div>
+              <div class="slot-time">10:00 – 10:50</div>
+              <div class="slot-avail"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Available</div>
+            </div>
+            <div class="more-slots-btn" onclick="openModal()" role="button" tabindex="0" aria-label="Open calendar for more slots">
+              <div class="ms-label"><i class="ti ti-calendar" style="font-size:13px;vertical-align:-1px;color:var(--fb)" aria-hidden="true"></i> More slots</div>
+              <div class="ms-sub">Open Patrick's calendar</div>
+            </div>
+          </div>
+          <div class="aw-footer">
+            <button class="btn-confirm" id="conf-btn" onclick="confirmAppt()">
+              <i class="ti ti-calendar-check" aria-hidden="true"></i> Confirm PES · <span id="conf-date">15 Jul</span>
+            </button>
+            <span style="margin-left:auto;font-size:10px;color:#bbb">Syncs to Outlook · FR07</span>
+          </div>
+        </div>
+
+        <div class="tasks-card">
+          <div class="tasks-head">Follow-up tasks · this session</div>
+          <div class="task-row"><div class="t-chk" onclick="toggleTask(this)" aria-label="Toggle task"><i class="ti ti-check" aria-hidden="true"></i></div><div>Follow up DHL outcome with Marcus by 4 July</div></div>
+          <div class="task-row"><div class="t-chk done" onclick="toggleTask(this)" aria-label="Toggle task"><i class="ti ti-check" aria-hidden="true"></i></div><div style="text-decoration:line-through;color:#ccc">Source Clipper Logistics contact details</div></div>
+          <div class="task-row"><div class="t-chk" onclick="toggleTask(this)" aria-label="Toggle task"><i class="ti ti-check" aria-hidden="true"></i></div><div>Send Marcus travel support fund application link</div></div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <button class="fb-out"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+        <button class="fb-pri" onclick="finishSession()"><i class="ti ti-circle-check" aria-hidden="true"></i> Complete session</button>
+        <div class="fb-status" id="fb-status">All changes saved · Advisor Portal synced · action plan updated</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-label="Patrick's Outlook calendar">
+    <div class="cal-modal">
+      <div class="cal-mh">
+        <i class="ti ti-calendar" style="font-size:17px;color:#fff" aria-hidden="true"></i>
+        <div class="cal-mh-title">Patrick's calendar — select a slot for Marcus Johnson</div>
+        <button class="cal-close" onclick="closeModal()" aria-label="Close calendar"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>
+      <div class="cal-sub">
+        <div class="cal-leg"><div class="leg-dot leg-busy"></div>Busy / blocked</div>
+        <div class="cal-leg"><div class="leg-dot leg-free"></div>Free — click to select</div>
+        <div class="cal-leg"><div class="leg-dot leg-sel"></div>Selected</div>
+        <div style="margin-left:auto;font-size:10px;color:#bbb" id="cal-wk-sub">Week of 1–5 Jun 2026</div>
+      </div>
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="changeWeek(-1)" aria-label="Previous week"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+        <span class="cal-wk-lbl" id="cal-wk-lbl">1–5 Jun 2026</span>
+        <button class="cal-nav-btn" onclick="changeWeek(1)" aria-label="Next week"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="cal-scroll">
+        <table class="cal-table" role="grid">
+          <thead><tr>
+            <th class="time-th"></th>
+            <th id="th0">Mon</th><th id="th1">Tue</th><th id="th2">Wed</th><th id="th3">Thu</th><th id="th4">Fri</th>
+          </tr></thead>
+          <tbody id="cal-tbody"></tbody>
+        </table>
+      </div>
+      <div class="cal-footer">
+        <div class="cal-sel-info" id="cal-info">Select a free slot above to book for Marcus Johnson</div>
+        <button class="btn-confirm" id="cal-ok" onclick="calConfirm()" disabled style="background:#bbb;cursor:not-allowed">
+          <i class="ti ti-calendar-check" aria-hidden="true"></i> Book this slot
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ta=document.getElementById('notes-ta');
+const charC=document.getElementById('char-c');
+const saveInline=document.getElementById('save-inline');
+const savePill=document.getElementById('save-pill');
+const spTxt=document.getElementById('sp-txt');
+const spIcon=document.getElementById('sp-icon');
+let saveTimer,secTimer,lastSec=4,micOn=false,calOffset=0,calSel=null,dictIdx=0,dictInterval=null;
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS=['Mon','Tue','Wed','Thu','Fri'];
+const BASE=new Date(2026,5,1);
+const HOUR_LABELS=['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+const HOUR_KEYS=[9,10,11,12,13,14,15,16,17];
+const BUSY_SLOTS={9:'Team Meeting',13:'Lunch'};
+const tpls={
+  pes:`Goals review:\n[Summarise progress against the 3 agreed job goals since last PES]\n\nBarriers discussed:\n[Note any active or emerging barriers]\n\nActions agreed:\n• \n• \n• \n\nParticipant motivation: [High / Medium / Low]\nEA and participant signature: [ ]`,
+  welcome:`Welcome meeting — week 4\n\nPersonal Insights Evaluation: [Completed / In progress]\nRight to work: [Document type and verification status]\nEmployment goal: [Target role and sector]\n\nMini-Bites booked:\n• [Module name]\n\nConsent confirmed: [ ] Privacy notice  [ ] Programme consent\nNext appointment: PES — [date]`,
+  monthly:`Monthly Action Plan Review — [Date]\n\nCompleted actions:\n• \n\nOpen actions carried forward:\n• \n\nParticipant motivation: [High / Medium / Low]\n\nNotes:\n[Significant developments or escalations]\nEA and participant signature: [ ]`
+};
+const dictPhrases=[
+  "Marcus confirmed he is still waiting to hear from DHL regarding the interview outcome. ",
+  "Patrick noted Marcus appeared more confident and engaged this session. ",
+  "Agreed to apply to Clipper Logistics before the next PES on 15 July. ",
+  "Travel support fund application in progress — Patrick to follow up by end of week. "
+];
+
+function updateChar(){const n=ta.value.length;charC.textContent=n.toLocaleString()+' / 8,000 (minimum 3,000 required)';charC.style.color=n<3000?'#BA7517':n>7500?'#A32D2D':'#bbb';}
+function setUnsaved(){clearInterval(secTimer);saveInline.className='save-inline si-unsaved';saveInline.innerHTML='<i class="ti ti-edit" style="font-size:11px" aria-hidden="true"></i> Unsaved changes';savePill.style.cssText='background:rgba(186,117,23,.15);border:1px solid rgba(186,117,23,.3);color:#f5c96a';spIcon.className='ti ti-edit';spTxt.textContent='Unsaved changes';}
+function setSaving(){saveInline.className='save-inline si-saving';saveInline.innerHTML='<i class="ti ti-loader" style="font-size:11px" aria-hidden="true"></i> Saving…';savePill.style.color='rgba(255,255,255,.5)';spTxt.textContent='Saving…';}
+function setSaved(){lastSec=0;saveInline.className='save-inline si-ok';saveInline.innerHTML='<i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Saved · just now';savePill.style.cssText='background:rgba(92,184,92,.2);border:1px solid rgba(92,184,92,.35);color:#8de88d';spIcon.className='ti ti-device-floppy';clearInterval(secTimer);secTimer=setInterval(()=>{lastSec++;saveInline.innerHTML='<i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Saved · '+lastSec+'s ago';spTxt.textContent='Saved · '+lastSec+'s ago';},1000);}
+function triggerSave(){setSaving();setTimeout(setSaved,700);}
+function onInput(){updateChar();setUnsaved();clearTimeout(saveTimer);saveTimer=setTimeout(triggerSave,3000);}
+function insertTpl(k){const c=ta.value;ta.value=c+(c?'\n\n':'')+tpls[k];updateChar();setUnsaved();clearTimeout(saveTimer);saveTimer=setTimeout(triggerSave,2000);ta.focus();ta.scrollTop=ta.scrollHeight;}
+function toggleMic(){micOn=!micOn;const btn=document.getElementById('mic-btn');const ico=document.getElementById('mic-ico');const txt=document.getElementById('mic-txt');const banner=document.getElementById('dict-banner');btn.className=micOn?'mic-btn active':'mic-btn';ico.className=micOn?'ti ti-microphone-off':'ti ti-microphone';txt.textContent=micOn?'Stop':'Dictate';banner.className=micOn?'dict-banner show':'dict-banner';if(micOn){dictInterval=setInterval(()=>{if(dictIdx<dictPhrases.length){ta.value+=dictPhrases[dictIdx++];updateChar();setUnsaved();clearTimeout(saveTimer);saveTimer=setTimeout(triggerSave,2500);ta.scrollTop=ta.scrollHeight;}else{clearInterval(dictInterval);}},2400);}else{clearInterval(dictInterval);dictIdx=0;}}
+function syncMsg(name,on){document.getElementById('fb-status').textContent=on?name+' sync enabled':name+' sync disabled';setTimeout(()=>document.getElementById('fb-status').textContent='All changes saved · Advisor Portal synced · action plan updated',2000);}
+function pickSlot(s){['a','b'].forEach(id=>document.getElementById('sl-'+id).classList.toggle('picked',id===s));document.getElementById('conf-date').textContent=s==='a'?'15 Jul':'17 Jul';}
+function confirmAppt(){const btn=document.getElementById('conf-btn');btn.innerHTML='<i class="ti ti-check" aria-hidden="true"></i> Booked · synced to Outlook';btn.style.cssText='background:#3B6D11;cursor:not-allowed';btn.disabled=true;}
+function getWeek(offset){const mon=new Date(BASE);mon.setDate(BASE.getDate()+offset*7);return Array.from({length:5},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d;});}
+function buildCal(){const days=getWeek(calOffset);days.forEach((d,i)=>document.getElementById('th'+i).textContent=DAYS[i]+' '+d.getDate());const s=days[0],e=days[4];const lbl=s.getDate()+' '+MONTHS[s.getMonth()]+' – '+e.getDate()+' '+MONTHS[e.getMonth()]+' '+e.getFullYear();document.getElementById('cal-wk-lbl').textContent=lbl;document.getElementById('cal-wk-sub').textContent='Week of '+lbl;const tbody=document.getElementById('cal-tbody');tbody.innerHTML='';calSel=null;document.getElementById('cal-info').textContent='Select a free slot above to book for Marcus Johnson';const ok=document.getElementById('cal-ok');ok.disabled=true;ok.style.cssText='background:#bbb;cursor:not-allowed';HOUR_KEYS.forEach((hk,hi)=>{const tr=document.createElement('tr');const td0=document.createElement('td');td0.className='tlbl';td0.textContent=HOUR_LABELS[hi];tr.appendChild(td0);for(let di=0;di<5;di++){const td=document.createElement('td');if(BUSY_SLOTS[hk]){td.className='busy';td.textContent=BUSY_SLOTS[hk];}else{td.className='free';const label=DAYS[di]+' '+days[di].getDate()+' '+MONTHS[days[di].getMonth()]+' at '+HOUR_LABELS[hi];td.setAttribute('role','button');td.setAttribute('tabindex','0');td.onclick=()=>selCell(td,label);}tr.appendChild(td);}tbody.appendChild(tr);});}
+function selCell(td,label){document.querySelectorAll('#cal-tbody td.sel').forEach(c=>{c.classList.remove('sel');c.classList.add('free');c.textContent='';});td.classList.remove('free');td.classList.add('sel');td.textContent='Selected';calSel=label;document.getElementById('cal-info').innerHTML='<strong>'+label+'</strong> — ready to book';const ok=document.getElementById('cal-ok');ok.disabled=false;ok.style.cssText='background:var(--fb);cursor:pointer';}
+function changeWeek(d){calOffset+=d;buildCal();}
+function openModal(){calOffset=0;buildCal();document.getElementById('modal-bg').classList.add('show');}
+function closeModal(){document.getElementById('modal-bg').classList.remove('show');}
+function calConfirm(){if(!calSel)return;closeModal();const btn=document.getElementById('conf-btn');btn.innerHTML='<i class="ti ti-check" aria-hidden="true"></i> Booked · '+calSel+' · synced to Outlook';btn.style.cssText='background:#3B6D11;cursor:not-allowed';btn.disabled=true;}
+function toggleTask(el){el.classList.toggle('done');}
+function finishSession(){document.getElementById('fb-status').textContent='Session complete · notes saved · Advisor Portal updated · next PES booked';triggerSave();}
+updateChar();
+</script>
