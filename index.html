@@ -1,10 +1,7 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --fb:#0060A9;--fb-d:#004880;--fb-l:#E6F2FA;--fb-sky-l:#D0E8F5;--fb-sky:#4A9FD4;
-  --fg:#5CB85C;--fg-l:#EBF5EB;
-}
+:root{--fb:#0060A9;--fb-d:#004880;--fb-l:#E6F2FA;--fb-sky-l:#D0E8F5;--fb-sky:#4A9FD4;--fg:#5CB85C;--fg-l:#EBF5EB}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .shell{font-family:var(--font-sans,sans-serif);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:#f4f6f8;position:relative}
 .topbar{background:var(--fb);display:flex;flex-direction:column}
@@ -30,7 +27,7 @@
 .body{display:grid;grid-template-columns:40% 60%;min-height:680px}
 .left-panel{background:#fff;border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;overflow:hidden}
 .lp-tabs{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);background:#f8f9fa}
-.lp-tab{padding:9px 8px;font-size:11.5px;line-height:1.65;font-weight:400;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;flex:1;text-align:center}
+.lp-tab{padding:9px 8px;font-size:11.5px;line-height:1.65;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;flex:1;text-align:center}
 .lp-tab.on{color:var(--fb);border-bottom-color:var(--fb);font-weight:500;background:#fff}
 .lp-scroll{overflow-y:auto;flex:1}
 .lp-sec{padding:10px 13px;border-bottom:0.5px solid var(--color-border-tertiary)}
@@ -42,7 +39,7 @@
 .prev-note{background:var(--fb-sky-l);border:0.5px solid #b8d8ef;border-radius:6px;padding:9px 11px;margin-bottom:6px;cursor:pointer;transition:border-color .12s}
 .prev-note:hover{border-color:var(--fb-sky)}
 .pn-meta{font-size:10px;color:#5a7a90;margin-bottom:3px;display:flex;align-items:center;gap:5px}
-.pn-text{font-size:11.5px;line-height:1.65;font-weight:400;color:#1a3a50}
+.pn-text{font-size:11.5px;line-height:1.65;color:#1a3a50}
 .pn-tag{font-size:9px;padding:1px 6px;border-radius:10px;font-weight:500}
 .tag-pes{background:var(--fb);color:#fff}
 .tag-w{background:var(--fg);color:#fff}
@@ -69,104 +66,28 @@
 .tog input:checked~.tog-thumb{left:15px}
 .sync-fr{margin-left:auto;font-size:10px;color:#ccc;white-space:nowrap}
 .notes-wrap{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
-
-/* ── TOOLBAR — strict single-line, no wrap ── */
-.toolbar{
-  background:#fff;
-  border:0.5px solid var(--color-border-tertiary);
-  border-radius:6px 6px 0 0;
-  border-bottom:none;
-  padding:4px 8px;
-  display:flex;
-  align-items:center;
-  flex-wrap:nowrap;
-  overflow:hidden;
-  gap:2px;
-  min-height:30px;
-  width:100%
-}
-
-/* Format icons — smallest viable size */
-.fmt-btn{
-  width:22px;height:22px;
-  border-radius:3px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;color:var(--color-text-secondary);
-  font-size:12px;border:none;background:transparent;transition:all .12s
-}
+.toolbar{background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:6px 6px 0 0;border-bottom:none;padding:4px 8px;display:flex;align-items:center;flex-wrap:nowrap;overflow:hidden;gap:2px;min-height:30px;width:100%}
+.fmt-btn{width:22px;height:22px;border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--color-text-secondary);font-size:12px;border:none;background:transparent;transition:all .12s}
 .fmt-btn:hover{background:#f0f0f0}
 .fmt-btn.on{background:var(--fb-l);color:var(--fb)}
 .t-sep{width:1px;height:12px;background:#e0e0e0;margin:0 2px;flex-shrink:0}
-
-/* Template + Dictate — minimised to guarantee one-line fit */
-.tpl-btn{
-  display:inline-flex;align-items:center;
-  padding:2px 5px;
-  border-radius:3px;
-  font-size:9px;
-  line-height:1.4;
-  font-weight:400;
-  font-family:var(--font-sans,sans-serif);
-  cursor:pointer;
-  border:0.5px solid #c8d3e0;
-  background:#fff;
-  color:var(--fb);
-  transition:all .12s;
-  white-space:nowrap;
-  flex-shrink:0;
-  letter-spacing:0
-}
+.tpl-btn{display:inline-flex;align-items:center;padding:2px 5px;border-radius:3px;font-size:9px;line-height:1.4;font-weight:400;font-family:var(--font-sans,sans-serif);cursor:pointer;border:0.5px solid #c8d3e0;background:#fff;color:var(--fb);transition:all .12s;white-space:nowrap;flex-shrink:0}
 .tpl-btn:hover{background:var(--fb-l);border-color:var(--fb)}
-
-.mic-btn{
-  display:inline-flex;align-items:center;gap:3px;
-  padding:2px 5px;
-  border-radius:3px;
-  font-size:9px;
-  line-height:1.4;
-  font-weight:400;
-  font-family:var(--font-sans,sans-serif);
-  cursor:pointer;
-  border:0.5px solid #c8d3e0;
-  background:#fff;
-  color:var(--color-text-secondary);
-  transition:all .15s;
-  white-space:nowrap;
-  flex-shrink:0;
-  margin-left:auto
-}
+.tpl-btn.active-tpl{background:var(--fb-l);border-color:var(--fb);font-weight:500}
+.mic-btn{display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:3px;font-size:9px;line-height:1.4;font-weight:400;font-family:var(--font-sans,sans-serif);cursor:pointer;border:0.5px solid #c8d3e0;background:#fff;color:var(--color-text-secondary);transition:all .15s;white-space:nowrap;flex-shrink:0;margin-left:auto}
 .mic-btn.active{background:#fff0f0;border-color:#F09595;color:#A32D2D}
 .mic-btn i{font-size:11px}
 .pulse{width:5px;height:5px;border-radius:50%;background:#E24B4A;animation:pulse 1.1s ease-in-out infinite;flex-shrink:0}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
-
 .dict-banner{background:#fff0f0;border:0.5px solid #F09595;padding:6px 12px;display:none;align-items:center;gap:8px;font-size:11px;line-height:1.65;color:#A32D2D;border-top:none}
 .dict-banner.show{display:flex}
-
 .notes-outer{border:0.5px solid var(--color-border-tertiary);border-top:none;border-radius:0 0 6px 6px;background:#fff}
-
-/* ── NOTES TEXTAREA — 10px per spec ── */
-.notes-ta{
-  width:100%;display:block;
-  font-size:10px;
-  line-height:1.65;
-  font-weight:400;
-  font-family:var(--font-sans,sans-serif);
-  color:var(--color-text-primary);
-  background:#fff;
-  resize:none;outline:none;border:none;
-  padding:11px 12px;
-  min-height:190px;
-  border-radius:0 0 6px 6px;
-  transition:box-shadow .15s
-}
+.notes-ta{width:100%;display:block;font-size:10px;line-height:1.65;font-weight:400;font-family:var(--font-sans,sans-serif);color:var(--color-text-primary);background:#fff;resize:none;outline:none;border:none;padding:11px 12px;min-height:200px;border-radius:0 0 6px 6px;transition:box-shadow .15s}
 .notes-ta:focus{box-shadow:0 0 0 2px var(--fb-l)}
-
 .char-row{display:flex;justify-content:space-between;align-items:center;margin-top:3px}
 .char-c{font-size:10px;color:#bbb}
 .save-inline{font-size:10px;font-weight:500;display:flex;align-items:center;gap:4px;transition:all .2s}
 .si-ok{color:var(--fg)}.si-saving{color:#bbb}.si-unsaved{color:#BA7517}
-
 .appt-widget{background:#fff;border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:11px 13px}
 .aw-head{display:flex;align-items:center;gap:7px;margin-bottom:9px}
 .aw-title{font-size:12px;font-weight:500;color:var(--color-text-primary);flex:1}
@@ -176,7 +97,7 @@
 .slot:hover{border-color:var(--fb-sky);background:var(--fb-sky-l)}
 .slot.picked{border-color:var(--fb);background:var(--fb-l)}
 .slot-date{font-size:11.5px;line-height:1.65;font-weight:500;color:var(--color-text-primary)}
-.slot-time{font-size:11.5px;line-height:1.65;font-weight:400;color:var(--color-text-secondary)}
+.slot-time{font-size:11.5px;line-height:1.65;color:var(--color-text-secondary)}
 .slot-avail{font-size:9.5px;color:var(--fg);margin-top:2px;font-weight:500}
 .more-slots-btn{border:0.5px solid var(--color-border-secondary);border-radius:5px;padding:7px 9px;cursor:pointer;transition:all .15s;background:#fafafa;display:flex;flex-direction:column;justify-content:center}
 .more-slots-btn:hover{background:var(--fb-l);border-color:var(--fb)}
@@ -199,7 +120,6 @@
 .fb-out{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:4px;font-size:11.5px;line-height:1.65;font-weight:400;font-family:var(--font-sans,sans-serif);background:#fff;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);cursor:pointer;white-space:nowrap}
 .fb-out:hover{background:#f5f5f5}
 .fb-status{margin-left:auto;font-size:10px;color:#bbb}
-
 .modal-bg{display:none;position:absolute;inset:0;background:rgba(0,0,0,.48);z-index:200;align-items:center;justify-content:center;min-height:680px}
 .modal-bg.show{display:flex}
 .cal-modal{background:#fff;border-radius:10px;width:560px;overflow:hidden;display:flex;flex-direction:column;border:0.5px solid var(--color-border-tertiary);max-height:92%}
@@ -232,7 +152,7 @@
 .cal-sel-info strong{color:var(--fb);font-weight:500}
 </style>
 
-<h2 class="sr-only">FedcapCARES notes workspace v7 — toolbar buttons at 9px fitting Welcome, PES, Monthly Reviews and Dictate on one line, notes textarea at 10px font size</h2>
+<h2 class="sr-only">FedcapCARES notes v8 — template buttons replace textarea content on click, no stacking, all four toolbar buttons on one line, notes at 10px</h2>
 
 <div class="shell">
   <div class="topbar">
@@ -349,9 +269,9 @@
             <button class="fmt-btn" title="Italic" aria-label="Italic"><i class="ti ti-italic" aria-hidden="true"></i></button>
             <button class="fmt-btn on" title="Bullet list" aria-label="Bullet list"><i class="ti ti-list" aria-hidden="true"></i></button>
             <div class="t-sep"></div>
-            <button class="tpl-btn" onclick="insertTpl('welcome')" aria-label="Insert Welcome template">Welcome</button>
-            <button class="tpl-btn" onclick="insertTpl('pes')" aria-label="Insert PES template">PES</button>
-            <button class="tpl-btn" onclick="insertTpl('monthly')" aria-label="Insert Monthly Reviews template">Monthly Reviews</button>
+            <button class="tpl-btn" id="btn-welcome" onclick="setTpl('welcome')" aria-label="Insert Welcome template">Welcome</button>
+            <button class="tpl-btn" id="btn-pes" onclick="setTpl('pes')" aria-label="Insert PES template">PES</button>
+            <button class="tpl-btn" id="btn-monthly" onclick="setTpl('monthly')" aria-label="Insert Monthly Reviews template">Monthly Reviews</button>
             <div class="t-sep"></div>
             <button class="mic-btn" id="mic-btn" onclick="toggleMic()" aria-label="Toggle voice dictation">
               <i class="ti ti-microphone" id="mic-ico" aria-hidden="true"></i>
@@ -367,20 +287,14 @@
 
           <div class="notes-outer">
             <textarea class="notes-ta" id="notes-ta" rows="10" oninput="onInput()"
-              aria-label="Session notes for Marcus Johnson">Goals review: Marcus attended DHL interview on 17 June — confident he performed well. Still awaiting outcome, expected by 4 July. Amazon Coventry role declined at CV stage.
-
-New target identified: Clipper Logistics warehouse operative, Coventry. Patrick to source contact details and arrange employer introduction.
-
-Actions agreed this session:
-• Follow up DHL outcome by 4 July
-• Apply to Clipper Logistics by 8 July
-• Book travel support fund application before next PES</textarea>
+              aria-label="Session notes for Marcus Johnson"
+              placeholder="Select a template above or start typing session notes..."></textarea>
           </div>
 
           <div class="char-row">
             <span class="char-c" id="char-c">0 / 8,000 (minimum 3,000 required)</span>
             <span class="save-inline si-ok" id="save-inline">
-              <i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Saved · 4s ago
+              <i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Ready
             </span>
           </div>
         </div>
@@ -402,7 +316,7 @@ Actions agreed this session:
               <div class="slot-time">10:00 – 10:50</div>
               <div class="slot-avail"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Available</div>
             </div>
-            <div class="more-slots-btn" onclick="openModal()" role="button" tabindex="0" aria-label="Open calendar for more slots">
+            <div class="more-slots-btn" onclick="openModal()" role="button" tabindex="0">
               <div class="ms-label"><i class="ti ti-calendar" style="font-size:13px;vertical-align:-1px;color:var(--fb)" aria-hidden="true"></i> More slots</div>
               <div class="ms-sub">Open Patrick's calendar</div>
             </div>
@@ -469,50 +383,231 @@ Actions agreed this session:
 </div>
 
 <script>
-const ta=document.getElementById('notes-ta');
-const charC=document.getElementById('char-c');
-const saveInline=document.getElementById('save-inline');
-const savePill=document.getElementById('save-pill');
-const spTxt=document.getElementById('sp-txt');
-const spIcon=document.getElementById('sp-icon');
-let saveTimer,secTimer,lastSec=4,micOn=false,calOffset=0,calSel=null,dictIdx=0,dictInterval=null;
-const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const DAYS=['Mon','Tue','Wed','Thu','Fri'];
-const BASE=new Date(2026,5,1);
-const HOUR_LABELS=['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
-const HOUR_KEYS=[9,10,11,12,13,14,15,16,17];
-const BUSY_SLOTS={9:'Team Meeting',13:'Lunch'};
-const tpls={
-  pes:`Goals review:\n[Summarise progress against the 3 agreed job goals since last PES]\n\nBarriers discussed:\n[Note any active or emerging barriers]\n\nActions agreed:\n• \n• \n• \n\nParticipant motivation: [High / Medium / Low]\nEA and participant signature: [ ]`,
-  welcome:`Welcome meeting — week 4\n\nPersonal Insights Evaluation: [Completed / In progress]\nRight to work: [Document type and verification status]\nEmployment goal: [Target role and sector]\n\nMini-Bites booked:\n• [Module name]\n\nConsent confirmed: [ ] Privacy notice  [ ] Programme consent\nNext appointment: PES — [date]`,
-  monthly:`Monthly Action Plan Review — [Date]\n\nCompleted actions:\n• \n\nOpen actions carried forward:\n• \n\nParticipant motivation: [High / Medium / Low]\n\nNotes:\n[Significant developments or escalations]\nEA and participant signature: [ ]`
+const ta = document.getElementById('notes-ta');
+const charC = document.getElementById('char-c');
+const saveInline = document.getElementById('save-inline');
+const savePill = document.getElementById('save-pill');
+const spTxt = document.getElementById('sp-txt');
+const spIcon = document.getElementById('sp-icon');
+let saveTimer, secTimer, lastSec = 0, micOn = false, calOffset = 0, calSel = null, dictIdx = 0, dictInterval = null, activeTpl = null;
+
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS = ['Mon','Tue','Wed','Thu','Fri'];
+const BASE = new Date(2026, 5, 1);
+const HOUR_LABELS = ['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+const HOUR_KEYS = [9,10,11,12,13,14,15,16,17];
+const BUSY_SLOTS = {9:'Team Meeting', 13:'Lunch'};
+
+const TEMPLATES = {
+  welcome:
+`Welcome meeting — week 4
+
+Personal Insights Evaluation: [Completed / In progress]
+Right to work: [Document type and verification status]
+Employment goal: [Target role and sector]
+
+Mini-Bites booked:
+• [Module name]
+
+Consent confirmed: [ ] Privacy notice  [ ] Programme consent
+Next appointment: PES — [date]`,
+
+  pes:
+`Goals review:
+[Summarise progress against the 3 agreed job goals since last PES]
+
+Barriers discussed:
+[Note any active or emerging barriers]
+
+Actions agreed:
+• 
+• 
+• 
+
+Participant motivation: [High / Medium / Low]
+EA and participant signature: [ ]`,
+
+  monthly:
+`Monthly Action Plan Review — [Date]
+
+Completed actions:
+• 
+
+Open actions carried forward:
+• 
+
+Participant motivation: [High / Medium / Low]
+
+Notes:
+[Significant developments or escalations]
+EA and participant signature: [ ]`
 };
-const dictPhrases=[
+
+const dictPhrases = [
   "Marcus confirmed he is still waiting to hear from DHL regarding the interview outcome. ",
   "Patrick noted Marcus appeared more confident and engaged this session. ",
   "Agreed to apply to Clipper Logistics before the next PES on 15 July. ",
   "Travel support fund application in progress — Patrick to follow up by end of week. "
 ];
 
-function updateChar(){const n=ta.value.length;charC.textContent=n.toLocaleString()+' / 8,000 (minimum 3,000 required)';charC.style.color=n<3000?'#BA7517':n>7500?'#A32D2D':'#bbb';}
-function setUnsaved(){clearInterval(secTimer);saveInline.className='save-inline si-unsaved';saveInline.innerHTML='<i class="ti ti-edit" style="font-size:11px" aria-hidden="true"></i> Unsaved changes';savePill.style.cssText='background:rgba(186,117,23,.15);border:1px solid rgba(186,117,23,.3);color:#f5c96a';spIcon.className='ti ti-edit';spTxt.textContent='Unsaved changes';}
-function setSaving(){saveInline.className='save-inline si-saving';saveInline.innerHTML='<i class="ti ti-loader" style="font-size:11px" aria-hidden="true"></i> Saving…';savePill.style.color='rgba(255,255,255,.5)';spTxt.textContent='Saving…';}
-function setSaved(){lastSec=0;saveInline.className='save-inline si-ok';saveInline.innerHTML='<i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Saved · just now';savePill.style.cssText='background:rgba(92,184,92,.2);border:1px solid rgba(92,184,92,.35);color:#8de88d';spIcon.className='ti ti-device-floppy';clearInterval(secTimer);secTimer=setInterval(()=>{lastSec++;saveInline.innerHTML='<i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Saved · '+lastSec+'s ago';spTxt.textContent='Saved · '+lastSec+'s ago';},1000);}
-function triggerSave(){setSaving();setTimeout(setSaved,700);}
-function onInput(){updateChar();setUnsaved();clearTimeout(saveTimer);saveTimer=setTimeout(triggerSave,3000);}
-function insertTpl(k){const c=ta.value;ta.value=c+(c?'\n\n':'')+tpls[k];updateChar();setUnsaved();clearTimeout(saveTimer);saveTimer=setTimeout(triggerSave,2000);ta.focus();ta.scrollTop=ta.scrollHeight;}
-function toggleMic(){micOn=!micOn;const btn=document.getElementById('mic-btn');const ico=document.getElementById('mic-ico');const txt=document.getElementById('mic-txt');const banner=document.getElementById('dict-banner');btn.className=micOn?'mic-btn active':'mic-btn';ico.className=micOn?'ti ti-microphone-off':'ti ti-microphone';txt.textContent=micOn?'Stop':'Dictate';banner.className=micOn?'dict-banner show':'dict-banner';if(micOn){dictInterval=setInterval(()=>{if(dictIdx<dictPhrases.length){ta.value+=dictPhrases[dictIdx++];updateChar();setUnsaved();clearTimeout(saveTimer);saveTimer=setTimeout(triggerSave,2500);ta.scrollTop=ta.scrollHeight;}else{clearInterval(dictInterval);}},2400);}else{clearInterval(dictInterval);dictIdx=0;}}
-function syncMsg(name,on){document.getElementById('fb-status').textContent=on?name+' sync enabled':name+' sync disabled';setTimeout(()=>document.getElementById('fb-status').textContent='All changes saved · Advisor Portal synced · action plan updated',2000);}
-function pickSlot(s){['a','b'].forEach(id=>document.getElementById('sl-'+id).classList.toggle('picked',id===s));document.getElementById('conf-date').textContent=s==='a'?'15 Jul':'17 Jul';}
-function confirmAppt(){const btn=document.getElementById('conf-btn');btn.innerHTML='<i class="ti ti-check" aria-hidden="true"></i> Booked · synced to Outlook';btn.style.cssText='background:#3B6D11;cursor:not-allowed';btn.disabled=true;}
-function getWeek(offset){const mon=new Date(BASE);mon.setDate(BASE.getDate()+offset*7);return Array.from({length:5},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d;});}
-function buildCal(){const days=getWeek(calOffset);days.forEach((d,i)=>document.getElementById('th'+i).textContent=DAYS[i]+' '+d.getDate());const s=days[0],e=days[4];const lbl=s.getDate()+' '+MONTHS[s.getMonth()]+' – '+e.getDate()+' '+MONTHS[e.getMonth()]+' '+e.getFullYear();document.getElementById('cal-wk-lbl').textContent=lbl;document.getElementById('cal-wk-sub').textContent='Week of '+lbl;const tbody=document.getElementById('cal-tbody');tbody.innerHTML='';calSel=null;document.getElementById('cal-info').textContent='Select a free slot above to book for Marcus Johnson';const ok=document.getElementById('cal-ok');ok.disabled=true;ok.style.cssText='background:#bbb;cursor:not-allowed';HOUR_KEYS.forEach((hk,hi)=>{const tr=document.createElement('tr');const td0=document.createElement('td');td0.className='tlbl';td0.textContent=HOUR_LABELS[hi];tr.appendChild(td0);for(let di=0;di<5;di++){const td=document.createElement('td');if(BUSY_SLOTS[hk]){td.className='busy';td.textContent=BUSY_SLOTS[hk];}else{td.className='free';const label=DAYS[di]+' '+days[di].getDate()+' '+MONTHS[days[di].getMonth()]+' at '+HOUR_LABELS[hi];td.setAttribute('role','button');td.setAttribute('tabindex','0');td.onclick=()=>selCell(td,label);}tr.appendChild(td);}tbody.appendChild(tr);});}
-function selCell(td,label){document.querySelectorAll('#cal-tbody td.sel').forEach(c=>{c.classList.remove('sel');c.classList.add('free');c.textContent='';});td.classList.remove('free');td.classList.add('sel');td.textContent='Selected';calSel=label;document.getElementById('cal-info').innerHTML='<strong>'+label+'</strong> — ready to book';const ok=document.getElementById('cal-ok');ok.disabled=false;ok.style.cssText='background:var(--fb);cursor:pointer';}
-function changeWeek(d){calOffset+=d;buildCal();}
-function openModal(){calOffset=0;buildCal();document.getElementById('modal-bg').classList.add('show');}
-function closeModal(){document.getElementById('modal-bg').classList.remove('show');}
-function calConfirm(){if(!calSel)return;closeModal();const btn=document.getElementById('conf-btn');btn.innerHTML='<i class="ti ti-check" aria-hidden="true"></i> Booked · '+calSel+' · synced to Outlook';btn.style.cssText='background:#3B6D11;cursor:not-allowed';btn.disabled=true;}
-function toggleTask(el){el.classList.toggle('done');}
-function finishSession(){document.getElementById('fb-status').textContent='Session complete · notes saved · Advisor Portal updated · next PES booked';triggerSave();}
+function updateChar() {
+  const n = ta.value.length;
+  charC.textContent = n.toLocaleString() + ' / 8,000 (minimum 3,000 required)';
+  charC.style.color = n < 3000 ? '#BA7517' : n > 7500 ? '#A32D2D' : '#bbb';
+}
+
+function setUnsaved() {
+  clearInterval(secTimer);
+  saveInline.className = 'save-inline si-unsaved';
+  saveInline.innerHTML = '<i class="ti ti-edit" style="font-size:11px" aria-hidden="true"></i> Unsaved changes';
+  savePill.style.cssText = 'background:rgba(186,117,23,.15);border:1px solid rgba(186,117,23,.3);color:#f5c96a';
+  spIcon.className = 'ti ti-edit';
+  spTxt.textContent = 'Unsaved changes';
+}
+
+function setSaving() {
+  saveInline.className = 'save-inline si-saving';
+  saveInline.innerHTML = '<i class="ti ti-loader" style="font-size:11px" aria-hidden="true"></i> Saving…';
+  savePill.style.color = 'rgba(255,255,255,.5)';
+  spTxt.textContent = 'Saving…';
+}
+
+function setSaved() {
+  lastSec = 0;
+  saveInline.className = 'save-inline si-ok';
+  saveInline.innerHTML = '<i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Saved · just now';
+  savePill.style.cssText = 'background:rgba(92,184,92,.2);border:1px solid rgba(92,184,92,.35);color:#8de88d';
+  spIcon.className = 'ti ti-device-floppy';
+  clearInterval(secTimer);
+  secTimer = setInterval(() => {
+    lastSec++;
+    saveInline.innerHTML = '<i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Saved · ' + lastSec + 's ago';
+    spTxt.textContent = 'Saved · ' + lastSec + 's ago';
+  }, 1000);
+}
+
+function triggerSave() { setSaving(); setTimeout(setSaved, 700); }
+
+function onInput() {
+  updateChar();
+  setUnsaved();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(triggerSave, 3000);
+}
+
+function setTpl(key) {
+  ta.value = TEMPLATES[key];
+  activeTpl = key;
+  document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active-tpl'));
+  document.getElementById('btn-' + key).classList.add('active-tpl');
+  updateChar();
+  setUnsaved();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(triggerSave, 2000);
+  ta.focus();
+  ta.setSelectionRange(0, 0);
+  ta.scrollTop = 0;
+}
+
+function toggleMic() {
+  micOn = !micOn;
+  const btn = document.getElementById('mic-btn');
+  const ico = document.getElementById('mic-ico');
+  const txt = document.getElementById('mic-txt');
+  const banner = document.getElementById('dict-banner');
+  btn.className = micOn ? 'mic-btn active' : 'mic-btn';
+  ico.className = micOn ? 'ti ti-microphone-off' : 'ti ti-microphone';
+  txt.textContent = micOn ? 'Stop' : 'Dictate';
+  banner.className = micOn ? 'dict-banner show' : 'dict-banner';
+  if (micOn) {
+    dictInterval = setInterval(() => {
+      if (dictIdx < dictPhrases.length) {
+        ta.value += (ta.value && !ta.value.endsWith('\n') ? '\n' : '') + dictPhrases[dictIdx++];
+        updateChar(); setUnsaved();
+        clearTimeout(saveTimer); saveTimer = setTimeout(triggerSave, 2500);
+        ta.scrollTop = ta.scrollHeight;
+      } else { clearInterval(dictInterval); }
+    }, 2400);
+  } else { clearInterval(dictInterval); dictIdx = 0; }
+}
+
+function syncMsg(name, on) {
+  document.getElementById('fb-status').textContent = on ? name + ' sync enabled' : name + ' sync disabled';
+  setTimeout(() => document.getElementById('fb-status').textContent = 'All changes saved · Advisor Portal synced · action plan updated', 2000);
+}
+
+function pickSlot(s) {
+  ['a','b'].forEach(id => document.getElementById('sl-' + id).classList.toggle('picked', id === s));
+  document.getElementById('conf-date').textContent = s === 'a' ? '15 Jul' : '17 Jul';
+}
+
+function confirmAppt() {
+  const btn = document.getElementById('conf-btn');
+  btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> Booked · synced to Outlook';
+  btn.style.cssText = 'background:#3B6D11;cursor:not-allowed';
+  btn.disabled = true;
+}
+
+function getWeek(offset) {
+  const mon = new Date(BASE); mon.setDate(BASE.getDate() + offset * 7);
+  return Array.from({length:5}, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
+}
+
+function buildCal() {
+  const days = getWeek(calOffset);
+  days.forEach((d, i) => document.getElementById('th' + i).textContent = DAYS[i] + ' ' + d.getDate());
+  const s = days[0], e = days[4];
+  const lbl = s.getDate() + ' ' + MONTHS[s.getMonth()] + ' – ' + e.getDate() + ' ' + MONTHS[e.getMonth()] + ' ' + e.getFullYear();
+  document.getElementById('cal-wk-lbl').textContent = lbl;
+  document.getElementById('cal-wk-sub').textContent = 'Week of ' + lbl;
+  const tbody = document.getElementById('cal-tbody'); tbody.innerHTML = '';
+  calSel = null;
+  document.getElementById('cal-info').textContent = 'Select a free slot above to book for Marcus Johnson';
+  const ok = document.getElementById('cal-ok'); ok.disabled = true; ok.style.cssText = 'background:#bbb;cursor:not-allowed';
+  HOUR_KEYS.forEach((hk, hi) => {
+    const tr = document.createElement('tr');
+    const td0 = document.createElement('td'); td0.className = 'tlbl'; td0.textContent = HOUR_LABELS[hi]; tr.appendChild(td0);
+    for (let di = 0; di < 5; di++) {
+      const td = document.createElement('td');
+      if (BUSY_SLOTS[hk]) { td.className = 'busy'; td.textContent = BUSY_SLOTS[hk]; }
+      else {
+        td.className = 'free';
+        const label = DAYS[di] + ' ' + days[di].getDate() + ' ' + MONTHS[days[di].getMonth()] + ' at ' + HOUR_LABELS[hi];
+        td.setAttribute('role','button'); td.setAttribute('tabindex','0');
+        td.onclick = () => selCell(td, label);
+      }
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  });
+}
+
+function selCell(td, label) {
+  document.querySelectorAll('#cal-tbody td.sel').forEach(c => { c.classList.remove('sel'); c.classList.add('free'); c.textContent = ''; });
+  td.classList.remove('free'); td.classList.add('sel'); td.textContent = 'Selected';
+  calSel = label;
+  document.getElementById('cal-info').innerHTML = '<strong>' + label + '</strong> — ready to book';
+  const ok = document.getElementById('cal-ok'); ok.disabled = false; ok.style.cssText = 'background:var(--fb);cursor:pointer';
+}
+
+function changeWeek(d) { calOffset += d; buildCal(); }
+function openModal() { calOffset = 0; buildCal(); document.getElementById('modal-bg').classList.add('show'); }
+function closeModal() { document.getElementById('modal-bg').classList.remove('show'); }
+
+function calConfirm() {
+  if (!calSel) return;
+  closeModal();
+  const btn = document.getElementById('conf-btn');
+  btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> Booked · ' + calSel + ' · synced to Outlook';
+  btn.style.cssText = 'background:#3B6D11;cursor:not-allowed'; btn.disabled = true;
+}
+
+function toggleTask(el) { el.classList.toggle('done'); }
+
+function finishSession() {
+  document.getElementById('fb-status').textContent = 'Session complete · notes saved · Advisor Portal updated · next PES booked';
+  triggerSave();
+}
+
 updateChar();
 </script>
